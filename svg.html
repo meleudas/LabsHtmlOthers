@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Лісовий Максмим">
+    <title>Лабораторна робота №6 - SVG (Варіант 9)</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        svg {
+            border: 1px solid #ccc;
+            margin-top: 15px;
+        }
+        nav {
+             margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Лабораторна робота №6 - Векторна графіка SVG - Варіант 9 </h1>
+    </header>
+
+    <main>
+
+        <svg width="600" height="400" viewBox="0 0 600 400">
+            <defs>
+                 <path id="curvePath" d="M 150,350 Q 300,300 450,350" fill="none"/>
+            </defs>
+
+            <g id="static-drawing">
+                <!-- Осі -->
+                <line x1="10" y1="200" x2="590" y2="200" stroke="black" stroke-width="2"/>
+                <polyline points="590,200 580,195 590,200 580,205" fill="none" stroke="black" stroke-width="2"/>
+                <line x1="300" y1="10" x2="300" y2="390" stroke="black" stroke-width="2"/>
+                <polyline points="300,10 295,20 300,10 305,20" fill="none" stroke="black" stroke-width="2"/>
+                <text x="580" y="220" font-size="14">X</text>
+                <text x="310" y="25" font-size="14">Y</text>
+                <text x="290" y="215" font-size="14">0</text>
+                <text x="345" y="215" font-size="12">1</text>
+                <text x="395" y="215" font-size="12">2</text>
+                <text x="445" y="215" font-size="12">3</text>
+                <text x="495" y="215" font-size="12">4</text>
+                <text x="545" y="215" font-size="12">5</text>
+                <text x="280" y="155" font-size="12">1</text>
+                <text x="280" y="105" font-size="12">2</text>
+                <text x="275" y="255" font-size="12">-1</text>
+                <text x="275" y="305" font-size="12">-2</text>
+
+                <!-- 1 прямокутник (зверху, по центру) -->
+                <rect x="350" y="50" width="100" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="main-rect">
+                    <animateTransform attributeName="transform"
+                                    type="skewY"
+                                    from="0"
+                                    to="15"
+                                    dur="5s"
+                                    repeatCount="indefinite"/>
+                </rect>
+
+                <!-- 3 кола -->
+                <circle cx="300" cy="150" r="50" fill="blue" stroke="darkblue" stroke-width="1" id="circle-left">
+                    <animateTransform attributeName="transform"
+                                    type="rotate"
+                                    from="0 300 150"
+                                    to="360 300 150"
+                                    dur="6s"
+                                    repeatCount="indefinite"/>
+                </circle>
+
+                <circle cx="450" cy="150" r="50" fill="blue" stroke="darkblue" stroke-width="1" id="circle-right">
+                    <animateTransform attributeName="transform"
+                                    type="scale"
+                                    from="1"
+                                    to="1.1 0.9"
+                                    dur="2.5s"
+                                    repeatCount="indefinite"
+                                    additive="sum"/>
+                </circle>
+
+                <circle cx="375" cy="250" r="50" fill="blue" stroke="darkblue" stroke-width="1" id="circle-bottom">
+                    <animateTransform attributeName="transform"
+                                    type="translate"
+                                    from="0 0"
+                                    to="0 10"
+                                    dur="3s"
+                                    repeatCount="indefinite"
+                                    additive="sum"/>
+                </circle>
+
+                <!-- 6 квадратів (50x50) -->
+
+                <!-- Ліворуч зверху -->
+                <rect x="225" y="125" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-left-top">
+                    <animate attributeName="fill" values="blue;lightblue;blue" dur="4s" repeatCount="indefinite"/>
+                </rect>
+
+                <!-- Ліворуч знизу -->
+                <rect x="225" y="225" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-left-bottom">
+                    <animateTransform attributeName="transform"
+                                    type="translate"
+                                    from="0 0"
+                                    to="10 0"
+                                    dur="3s"
+                                    repeatCount="indefinite"
+                                    additive="sum"/>
+                </rect>
+
+                <!-- Справа зверху -->
+                <rect x="525" y="125" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-right-top">
+                    <animateTransform attributeName="transform"
+                                    type="rotate"
+                                    from="0 550 150"
+                                    to="360 550 150"
+                                    dur="5s"
+                                    repeatCount="indefinite"/>
+                </rect>
+
+                <!-- Справа знизу -->
+                <rect x="525" y="225" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-right-bottom">
+                    <animateTransform attributeName="transform"
+                                    type="scale"
+                                    from="1"
+                                    to="0.9 1.1"
+                                    dur="3s"
+                                    repeatCount="indefinite"
+                                    additive="sum"/>
+                </rect>
+
+                <!-- Знизу по центру -->
+                <rect x="325" y="325" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-bottom-left">
+                    <animateTransform attributeName="transform"
+                                    type="skewX"
+                                    from="0"
+                                    to="15"
+                                    dur="4s"
+                                    repeatCount="indefinite"/>
+                </rect>
+
+                <!-- Знизу правіше -->
+                <rect x="400" y="325" width="50" height="50" fill="blue" stroke="darkblue" stroke-width="1" id="sq-bottom-right">
+                    <animate attributeName="fill" values="blue;#87CEFA;blue" dur="5s" repeatCount="indefinite"/>
+                </rect>
+            </g>
+
+            <text font-family="Verdana" font-size="20" fill="purple">
+                <textPath xlink:href="#curvePath" startOffset="50%" text-anchor="middle">
+                    Текст вздовж кривої лінії!
+                </textPath>
+            </text>
+
+        </svg>
+
+    </main>
+
+</body>
+</html>

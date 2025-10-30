@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="Author" content="Лісовий Максим">
+    <title>Лабораторна робота №7 - JavaScript</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        h1, h2, h3, h4, h5, h6, b, i, p { cursor: pointer; transition: all 0.2s ease-in-out; }
+        .highlight { background-color: yellow; font-weight: bold; }
+        .error { color: red; }
+        img { border: 2px solid transparent; transition: border 0.3s; cursor: crosshair; max-width: 100px; margin: 5px; }
+        fieldset { margin-top: 20px; padding: 15px; border: 1px solid #ccc; }
+        legend { font-weight: bold; padding: 0 5px; }
+        textarea { width: 95%; min-height: 80px; margin-top: 10px; }
+        button, input[type="button"], input[type="submit"] { padding: 8px 15px; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body
+    onload="handleBodyEvent('Сторінку повністю завантажено!')"
+    onunload="handleBodyEvent('Ви покидаєте сторінку!')"
+    onresize="handleBodyEvent('Розмір вікна змінено!')"
+    onfocus="handleBodyEvent('Вікно отримало фокус!')"
+    onblur="handleBodyEvent('Вікно втратило фокус!')"
+    onerror="handleBodyEvent('Сталася помилка JavaScript!')">
+
+    <header>
+        <h1>Лабораторна робота №7 - JavaScript</h1>
+    </header>
+
+    <main>
+        <h2
+            onclick="handleTextClick(this, 'Заголовок H2 натиснуто!')"
+            ondblclick="handleTextDblClick(this, 'Подвійний клік на H2!')"
+            onmouseover="handleTextMouseOver(this)"
+            onmouseout="handleTextMouseOut(this)">
+            Інтерактивні Елементи (Наведи або Клікни)
+        </h2>
+        <p
+            onclick="handleTextClick(this, 'Абзац натиснуто!')"
+            onmouseover="handleTextMouseOver(this)"
+            onmouseout="handleTextMouseOut(this)">
+            Цей текст реагує на події миші. <b>Натисни сюди</b> або <i>наведи курсор</i>.
+        </p>
+
+        <fieldset>
+            <legend>Завдання 3.9: Список зображень</legend>
+            <p>Натисніть кнопку, щоб побачити інформацію про всі зображення на сторінці.</p>
+            <img id="img1" src="https://via.placeholder.com/50/FF0000/FFFFFF?text=Img1" alt="Червоний квадрат">
+            <img id="img2" src="https://via.placeholder.com/50/00FF00/FFFFFF?text=Img2" alt="Зелений квадрат">
+            <img id="img3" src="https://via.placeholder.com/50/0000FF/FFFFFF?text=Img3" alt="Синій квадрат">
+
+            <button onclick="displayImagesInfo()">Run Task: Показати інфо про зображення</button>
+            <textarea id="imagesInfoOutput" readonly placeholder="Інформація про зображення з'явиться тут..."></textarea>
+        </fieldset>
+
+        <fieldset>
+            <legend>Завдання 4: Події для зображень</legend>
+            <p>Наведіть курсор або клікніть на зображення нижче:</p>
+            <img id="interactiveImg1" src="https://via.placeholder.com/100/FFA500/000000?text=Hover" alt="Інтерактивне зображення 1"
+                 onmouseover="handleImageMouseOver(this)"
+                 onmouseout="handleImageMouseOut(this)"
+                 onclick="handleImageClick(this)">
+            <img id="interactiveImg2" src="https://via.placeholder.com/100/ADD8E6/000000?text=Click" alt="Інтерактивне зображення 2"
+                 onmouseover="handleImageMouseOver(this)"
+                 onmouseout="handleImageMouseOut(this)"
+                 onclick="handleImageClick(this)">
+        </fieldset>
+
+        <fieldset>
+            <legend>Завдання 5.4: Пошук цілих чисел</legend>
+            <form action="#" onsubmit="findIntegers(); return false;">
+                <label for="textInputRegex">Введіть текст:</label><br>
+                <textarea id="textInputRegex" placeholder="Наприклад: В кошику 3 яблука, 10 груш та -5 градусів морозу. Ціна 120.50 грн. Рік 2024.">В кошику 3 яблука, 10 груш та -5 градусів морозу. Ціна 120.50 грн. Рік 2024.</textarea><br>
+                <button type="submit">Пошук цілих чисел</button>
+                <p>Знайдені цілі числа:</p>
+                <div id="regexOutput"></div>
+            </form>
+        </fieldset>
+
+        <fieldset>
+            <legend>Завдання 6.9: Середнє арифметичне масиву</legend>
+            <p>Натисніть кнопку для обчислення середнього арифметичного заданого масиву.</p>
+            <button onclick="calculateArrayMean()">Array Task: Обчислити</button>
+            <textarea id="arrayOutput" readonly placeholder="Результат обробки масиву..."></textarea>
+        </fieldset>
+
+    </main>
+
+    <script>
+        // --- Task 1: Body Event Handler ---
+        function handleBodyEvent(message) {
+            console.log(`Подія BODY: ${message}`);
+        }
+
+        // --- Task 2: Text Element Event Handlers ---
+        function handleTextClick(element, message) {
+            alert(message);
+            element.style.color = 'purple';
+        }
+        function handleTextDblClick(element, message) {
+             alert(message);
+            element.style.fontStyle = 'italic';
+        }
+        function handleTextMouseOver(element) {
+            element.classList.add('highlight');
+            element.style.transform = 'scale(1.05)';
+        }
+        function handleTextMouseOut(element) {
+            element.classList.remove('highlight');
+            element.style.transform = 'scale(1)';
+            element.style.color = '';
+            element.style.fontStyle = '';
+        }
+
+        // --- Task 3.9: Display Images Info ---
+        function displayImagesInfo() {
+            const images = document.images; 
+            let outputText = `Знайдено зображень: ${images.length}\n\n`; 
+            if (images.length > 0) {
+                for (let i = 0; i < images.length; i++) { 
+                    const img = images[i];
+                    outputText += `Зображення ${i + 1}:\n`;
+                    outputText += `  ID: ${img.id || 'Немає'}\n`;
+                    outputText += `  SRC: ${img.src}\n`; 
+                    outputText += `  ALT: ${img.alt || 'Немає'}\n`;
+                    outputText += `  Ширина (width): ${img.width}\n`;
+                    outputText += `  Висота (height): ${img.height}\n`; 
+                    outputText += `  Рамка (border): ${img.border}\n`; 
+                    outputText += `  Завантажено (complete): ${img.complete}\n\n`; 
+                }
+            } else {
+                outputText = "На сторінці немає зображень.";
+            }
+            document.getElementById('imagesInfoOutput').value = outputText;
+        }
+
+        // --- Task 4: Image Event Handlers ---
+        function handleImageMouseOver(imgElement) {
+            imgElement.style.border = '2px solid blue';
+            imgElement.style.opacity = '0.8';
+        }
+        function handleImageMouseOut(imgElement) {
+            imgElement.style.border = '2px solid transparent';
+            imgElement.style.opacity = '1';
+        }
+        function handleImageClick(imgElement) {
+            alert(`Клікнуто на зображення з ID: ${imgElement.id}`);
+        }
+
+        // --- Task 5.4: Find Integers ---
+        function findIntegers() {
+            const inputText = document.getElementById('textInputRegex').value;
+            const integerRegex = /-?\b\d+\b/g; //
+            const foundIntegers = inputText.match(integerRegex); //
+            const outputDiv = document.getElementById('regexOutput');
+
+            if (foundIntegers) {
+                outputDiv.textContent = foundIntegers.join(', ');
+                outputDiv.classList.remove('error');
+            } else {
+                outputDiv.textContent = 'Цілих чисел не знайдено.';
+                outputDiv.classList.add('error');
+            }
+        }
+
+        // --- Task 6.9: Calculate Array Mean ---
+        function calculateArrayMean() {
+            const arrayA = [15, -8, 22, 0, -3, 10, 4];
+            const n = arrayA.length;
+            let sum = 0;
+            let outputText = `Заданий масив A: [${arrayA.join(', ')}]\n`;
+            outputText += `Розмір масиву N: ${n}\n`;
+
+            if (n === 0) {
+                outputText += "Масив порожній, середнє арифметичне не визначено.";
+            } else {
+                for (let i = 0; i < n; i++) {
+                    sum += arrayA[i];
+                }
+                const mean = sum / n;
+                outputText += `Сума елементів: ${sum}\n`;
+                outputText += `Середнє арифметичне: ${mean.toFixed(2)}`; 
+            }
+
+            document.getElementById('arrayOutput').value = outputText;
+        }
+
+    </script>
+</body>
+</html>
