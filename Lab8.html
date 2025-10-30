@@ -21,7 +21,7 @@
 <body>
 
     <header>
-        <h1>Лабораторна робота №6 - Canvas - Варіант 9</h1>
+        <h1>Лабораторна робота №8 - Canvas - Варіант 9</h1>
     </header>
 
     <main>
@@ -86,6 +86,7 @@
                 }
             }
 
+            // Текст по кривій (імітація)
 
             // Клас для фігур
             class Figure {
@@ -187,7 +188,6 @@
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 drawAxes();
-                drawCurvedText();
 
                 figures.forEach(fig => {
                     fig.update(deltaTime);
